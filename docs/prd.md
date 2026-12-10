@@ -1004,8 +1004,10 @@ Pagination defaults:
 ### Categories
 
 -   GET `/api/v1/categories`
--   POST `/api/v1/admin/categories`
--   PATCH `/api/v1/admin/categories/:id`
+-   GET `/api/v1/cartegories/:id`
+-   POST `/api/v1/categories`
+-   PATCH `/api/v1/categories/:id`
+-   DELETE `/api/v1/categories/:id`
 
 Activation and deactivation are also handled through administrator-only
 category management.
