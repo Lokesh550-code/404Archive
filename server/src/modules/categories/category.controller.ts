@@ -1,7 +1,12 @@
 import type { Request, Response } from "express";
 import { asyncHandler } from "../../utils/asyncHandler.js";
-import { createCategory, getCategories } from "./category.service.js";
+import {
+  createCategory,
+  getCategories,
+  getCategory,
+} from "./category.service.js";
 import { ApiResponse } from "../../utils/ApiResponse.js";
+import { ApiError } from "../../utils/ApiError.js";
 
 export const createCategoryController = asyncHandler(
   async (req: Request, res: Response) => {
@@ -24,5 +29,21 @@ export const getCategoriesController = asyncHandler(
       .json(
         new ApiResponse(200, "Categories fetched successfully", categories),
       );
+  },
+);
+
+export const getCategoryController = asyncHandler(
+  async (req: Request, res: Response) => {
+    const { id } = req.params ?? {};
+
+    if (!id || typeof id !== "string") {
+      throw new ApiError(400, "Invalid category id");
+    }
+
+    const category = await getCategory(id);
+
+    res
+      .status(200)
+      .json(new ApiResponse(200, "Fetched category sucessfully", category));
   },
 );

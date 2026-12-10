@@ -29,3 +29,10 @@ export const getCategories = async () => {
     const categories = await categoryModel.find();
     return categories;
 };
+export const getCategory = async (id) => {
+    const category = await categoryModel.findById(id);
+    if (!category) {
+        throw new ApiError(404, "Category not found");
+    }
+    return category;
+};
