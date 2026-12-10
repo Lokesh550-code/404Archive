@@ -17,13 +17,7 @@ export const createCategory = async (name, description) => {
         description,
         slug,
     });
-    return {
-        categoryId: category._id.toString(),
-        name: category.name,
-        description: category.description,
-        slug: category.slug,
-        isActive: category.isActive,
-    };
+    return category;
 };
 export const getCategories = async () => {
     const categories = await categoryModel.find();
@@ -31,6 +25,13 @@ export const getCategories = async () => {
 };
 export const getCategory = async (id) => {
     const category = await categoryModel.findById(id);
+    if (!category) {
+        throw new ApiError(404, "Category not found");
+    }
+    return category;
+};
+export const deleteCategory = async (id) => {
+    const category = await categoryModel.deleteOne({ _id: id });
     if (!category) {
         throw new ApiError(404, "Category not found");
     }

@@ -3,6 +3,7 @@ import { validate } from "../../middlewares/validate.middleware.js";
 import { createCategoryValidator } from "./category.validator.js";
 import {
   createCategoryController,
+  deleteCategoryController,
   getCategoriesController,
   getCategoryController,
 } from "./category.controller.js";
@@ -22,5 +23,12 @@ router.post(
 router.get("/", getCategoriesController);
 
 router.get("/:id", getCategoryController);
+
+router.delete(
+  "/:id",
+  authenticate,
+  authorize(["admin"]),
+  deleteCategoryController,
+);
 
 export default router;

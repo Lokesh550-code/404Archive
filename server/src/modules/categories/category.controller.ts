@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import { asyncHandler } from "../../utils/asyncHandler.js";
 import {
   createCategory,
+  deleteCategory,
   getCategories,
   getCategory,
 } from "./category.service.js";
@@ -45,5 +46,21 @@ export const getCategoryController = asyncHandler(
     res
       .status(200)
       .json(new ApiResponse(200, "Fetched category sucessfully", category));
+  },
+);
+
+export const deleteCategoryController = asyncHandler(
+  async (req: Request, res: Response) => {
+    const { id } = req.params ?? {};
+
+    if (!id || typeof id !== "string") {
+      throw new ApiError(400, "Invalid category id");
+    }
+
+    const category = await deleteCategory(id);
+
+    res
+      .status(200)
+      .json(new ApiResponse(200, "Category deleted successfully", category));
   },
 );
