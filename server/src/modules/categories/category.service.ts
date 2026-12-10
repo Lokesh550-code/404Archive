@@ -1,0 +1,31 @@
+import { categoryModel } from "../../models/category.model.js";
+import { ApiError } from "../../utils/ApiError.js";
+
+export const createCategory = async (name: string, description?: string) => {
+  const slug = name
+    .toLowerCase()
+    .trim()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-zA-Z0-9\s-]/g, " ")
+    .replace(/[\s-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+  if (slug === "") {
+    throw new ApiError(400, "Invalid slug");
+  }
+
+  const category = await categoryModel.create({
+    name,
+    description,
+    slug,
+  });
+
+  return {
+    categoryId: category._id.toString(),
+    name: category.name,
+    description: category.description,
+    slug: category.slug,
+    isActive: category.isActive,
+  };
+};
