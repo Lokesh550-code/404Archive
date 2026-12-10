@@ -29,3 +29,9 @@ export const createCategory = async (name: string, description?: string) => {
     isActive: category.isActive,
   };
 };
+
+export const getCategories = async () => {
+  const categories = await categoryModel.find();
+
+  return categories;
+};

@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { validate } from "../../middlewares/validate.middleware.js";
 import { createCategoryValidator } from "./category.validator.js";
-import { createCategoryController } from "./category.controller.js";
+import { createCategoryController, getCategoriesController } from "./category.controller.js";
 import { authorize } from "../../middlewares/authorize.middleware.js";
 import { authenticate } from "../../middlewares/auth.middleware.js";
 
@@ -15,5 +15,5 @@ router.post(
   createCategoryController,
 );
 
-
+router.get("/", getCategoriesController);
 export default router;
