@@ -1,4 +1,5 @@
 import { categoryModel } from "../../models/category.model.js";
+import { categoryUpdate } from "../../types/categoryUpdate.js";
 import { ApiError } from "../../utils/ApiError.js";
 
 export const createCategory = async (name: string, description?: string) => {
@@ -48,4 +49,18 @@ export const deleteCategory = async (id: string) => {
   }
 
   return category;
+};
+
+export const updateCategory = async (id: string, update: categoryUpdate) => {
+  const updatedCategory = await categoryModel.findOneAndUpdate(
+    { _id: id },
+    { $set: update },
+    { new: true },
+  );
+
+  if (!updatedCategory) {
+    throw new ApiError(500, "Unable to update category. Try again  later");
+  }
+
+  return updatedCategory;
 };

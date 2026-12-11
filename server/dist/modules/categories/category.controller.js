@@ -1,5 +1,5 @@
 import { asyncHandler } from "../../utils/asyncHandler.js";
-import { createCategory, deleteCategory, getCategories, getCategory, } from "./category.service.js";
+import { createCategory, deleteCategory, getCategories, getCategory, updateCategory, } from "./category.service.js";
 import { ApiResponse } from "../../utils/ApiResponse.js";
 import { ApiError } from "../../utils/ApiError.js";
 export const createCategoryController = asyncHandler(async (req, res) => {
@@ -34,4 +34,18 @@ export const deleteCategoryController = asyncHandler(async (req, res) => {
     res
         .status(200)
         .json(new ApiResponse(200, "Category deleted successfully", category));
+});
+export const updateCategoryController = asyncHandler(async (req, res) => {
+    const { id } = req.params;
+    if (typeof id !== "string") {
+        throw new ApiError(400, "Invalid or missing category Id");
+    }
+    const updateCategoryObject = res.locals.validatedData ?? {};
+    if (!updateCategoryObject) {
+        throw new ApiError(400, "Invalid update fields");
+    }
+    const updatedCategory = await updateCategory(id, updateCategoryObject);
+    res
+        .status(200)
+        .json(new ApiResponse(200, "Category updated successfully", updatedCategory));
 });

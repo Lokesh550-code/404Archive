@@ -84,7 +84,7 @@ export const resetPasswordController = asyncHandler(async (req, res) => {
         .json(new ApiResponse(200, "Password reset successfully"));
 });
 export const resendVerificationEmailController = asyncHandler(async (req, res) => {
-    const { email } = res.locals.validatedData;
+    const { email } = res.locals.validatedData ?? {};
     await resendVerificationEmail(email);
     res
         .status(200)

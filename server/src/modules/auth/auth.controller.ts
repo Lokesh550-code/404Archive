@@ -151,7 +151,7 @@ export const resetPasswordController = asyncHandler(
 
 export const resendVerificationEmailController = asyncHandler(
   async (req: Request, res: Response) => {
-    const { email } = res.locals.validatedData;
+    const { email } = res.locals.validatedData ?? {};
 
     await resendVerificationEmail(email);
 

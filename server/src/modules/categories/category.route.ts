@@ -1,11 +1,15 @@
 import { Router } from "express";
 import { validate } from "../../middlewares/validate.middleware.js";
-import { createCategoryValidator } from "./category.validator.js";
+import {
+  createCategoryValidator,
+  updateCategoryValidator,
+} from "./category.validator.js";
 import {
   createCategoryController,
   deleteCategoryController,
   getCategoriesController,
   getCategoryController,
+  updateCategoryController,
 } from "./category.controller.js";
 import { authorize } from "../../middlewares/authorize.middleware.js";
 import { authenticate } from "../../middlewares/auth.middleware.js";
@@ -29,6 +33,14 @@ router.delete(
   authenticate,
   authorize(["admin"]),
   deleteCategoryController,
+);
+
+router.patch(
+  "/:id",
+  authenticate,
+  authorize(["admin"]),
+  validate(updateCategoryValidator, "body"),
+  updateCategoryController,
 );
 
 export default router;

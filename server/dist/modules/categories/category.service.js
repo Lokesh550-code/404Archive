@@ -37,3 +37,10 @@ export const deleteCategory = async (id) => {
     }
     return category;
 };
+export const updateCategory = async (id, update) => {
+    const updatedCategory = await categoryModel.findOneAndUpdate({ _id: id }, { $set: update }, { new: true });
+    if (!updatedCategory) {
+        throw new ApiError(500, "Unable to update category. Try again  later");
+    }
+    return updatedCategory;
+};
