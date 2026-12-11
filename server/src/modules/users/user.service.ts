@@ -15,3 +15,18 @@ export const getMe = async (userId: string) => {
     role: user.role,
   };
 };
+
+export const deleteMe = async (userId: string) => {
+  const user = await userModel.findByIdAndDelete(userId);
+
+  if (!user) {
+    throw new ApiError(500, "Account deletion failed");
+  }
+
+  return {
+    userId: user._id.toString(),
+    username: user.username,
+    email: user.email,
+    role: user.role,
+  };
+};
