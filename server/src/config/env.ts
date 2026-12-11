@@ -11,6 +11,8 @@ const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const EMAIL_FROM = process.env.EMAIL_FROM;
 const VERIFICATION_URL = process.env.VERIFICATION_URL;
 const RESET_URL = process.env.RESET_URL;
+const IMAGEKIT_PRIVATE_KEY = process.env.IMAGEKIT_PRIVATE_KEY;
+const IMAGEKIT_URL_ENDPOINT = process.env.IMAGEKIT_URL_ENDPOINT;
 
 if (!PORTSTRING) {
   throw new Error("Port is required");
@@ -65,6 +67,14 @@ if (!RESET_URL) {
   throw new Error("Rest url is required");
 }
 
+if (!IMAGEKIT_PRIVATE_KEY) {
+  throw new Error("Private key is required");
+}
+
+if (!IMAGEKIT_URL_ENDPOINT) {
+  throw new Error("Imagekit URL is required");
+}
+
 export const config = {
   PORT,
   CORS_ORIGIN,
@@ -76,4 +86,6 @@ export const config = {
   EMAIL_FROM,
   VERIFICATION_URL,
   RESET_URL,
+  IMAGEKIT_PRIVATE_KEY,
+  IMAGEKIT_URL_ENDPOINT,
 };
