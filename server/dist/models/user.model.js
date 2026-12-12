@@ -33,6 +33,10 @@ const userSchema = new mongoose.Schema({
         type: String,
         trim: true,
     },
+    avatarURL: {
+        type: String,
+        trim: true,
+    },
     isEmailVerified: {
         type: Boolean,
         default: false,

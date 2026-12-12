@@ -1,5 +1,5 @@
 import multer, { memoryStorage } from "multer";
-import { AllowedTypes } from "../types/uploadFile.type.js";
+import { AllowedTypes } from "../modules/uploads/upload.type.js";
 
 export const upload = multer({
   storage: memoryStorage(),

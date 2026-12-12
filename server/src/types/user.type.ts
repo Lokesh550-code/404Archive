@@ -4,6 +4,7 @@ export interface User {
   passwordHash: string;
   role: "user" | "admin" | "moderator";
   avatarKey?: string | undefined;
+  avatarURL?: string | undefined;
   isEmailVerified: boolean;
   emailVerificationTokenHash?: string | undefined;
   emailVerificationTokenExpiry?: Date | undefined;
