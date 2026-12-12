@@ -6,7 +6,7 @@ const client = new ImageKit({
 export const imageUpload = async (file, detectedType) => {
     const result = await client.files.upload({
         file: await toFile(file.buffer, file.originalname),
-        fileName: `${crypto.randomUUID}.${detectedType}`,
+        fileName: `${crypto.randomUUID()}.${detectedType}`,
         folder: `/404-archive`,
     });
     return {

@@ -28,9 +28,9 @@ export const uploadAvatar = async (
   const updatedUser = await userModel.findByIdAndUpdate(
     userId,
     {
-      $set: { avtarKey: uploadedFile.fileId, avtarURL: uploadedFile.url },
+      $set: { avatarKey: uploadedFile.fileId, avatarURL: uploadedFile.url },
     },
-    { new: true },
+    { returnDocument: "after" },
   );
 
   if (!updatedUser) {

@@ -16,8 +16,8 @@ export const uploadAvatar = async (file, userId) => {
         throw new ApiError(503, "Image upload failed. Try again later");
     }
     const updatedUser = await userModel.findByIdAndUpdate(userId, {
-        $set: { avtarKey: uploadedFile.fileId, avtarURL: uploadedFile.url },
-    }, { new: true });
+        $set: { avatarKey: uploadedFile.fileId, avatarURL: uploadedFile.url },
+    }, { returnDocument: "after" });
     if (!updatedUser) {
         throw new ApiError(500, "Image upload failed. Try again later");
     }
