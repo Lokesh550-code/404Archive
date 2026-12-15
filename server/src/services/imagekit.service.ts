@@ -5,7 +5,10 @@ const client = new ImageKit({
   privateKey: config.IMAGEKIT_PRIVATE_KEY,
 });
 
-export const imageUpload = async (file: Express.Multer.File, detectedType: string) => {
+export const imageUpload = async (
+  file: Express.Multer.File,
+  detectedType: string,
+) => {
   const result = await client.files.upload({
     file: await toFile(file.buffer, file.originalname),
     fileName: `${crypto.randomUUID()}.${detectedType}`,
@@ -17,4 +20,8 @@ export const imageUpload = async (file: Express.Multer.File, detectedType: strin
     url: result.url,
     name: result.name,
   };
+};
+
+export const deleteImage = async (fileId: string) => {
+  await client.files.delete(fileId);
 };

@@ -17,3 +17,9 @@ export interface User {
   createdAt: Date;
   updatedAt: Date;
 }
+
+export interface updateMeType {
+  username?: string | undefined;
+  avatarKey?: string | undefined;
+  avatarURL?: string | undefined;
+}

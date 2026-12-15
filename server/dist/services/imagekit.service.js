@@ -15,3 +15,6 @@ export const imageUpload = async (file, detectedType) => {
         name: result.name,
     };
 };
+export const deleteImage = async (fileId) => {
+    await client.files.delete(fileId);
+};
