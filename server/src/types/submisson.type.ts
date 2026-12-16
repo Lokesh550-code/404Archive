@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 export interface Submission {
   title: string;
   descrption: string;
-  userId: mongoose.Schema.Types.ObjectId;
+  userId: mongoose.Types.ObjectId;
   previewImageKey: string | undefined;
   previewImageURL: string | undefined;
   websiteURL: string;
