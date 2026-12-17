@@ -2,7 +2,10 @@ import { Types } from "mongoose";
 import { fileTypeFromBuffer } from "file-type";
 import { submissionModel } from "../../models/submisson.model.js";
 import { ApiError } from "../../utils/ApiError.js";
-import { CreateSubmissionType } from "./submission.type.js";
+import {
+  CreateSubmissionType,
+  UpdateSubmissionType,
+} from "./submission.type.js";
 import { deleteImage, imageUpload } from "../../services/imagekit.service.js";
 import { normalizeURL } from "../../services/URLNormalization.service.js";
 import { Submission } from "../../types/submisson.type.js";
@@ -99,4 +102,67 @@ export const deleteSubmission = async (
   }
 
   return deletedSubmission;
+};
+
+export const updateSubmission = async (
+  data: UpdateSubmissionType,
+  userId: string,
+  submissionId: string,
+  file?: Express.Multer.File,
+) => {
+  const submission = await submissionModel.findOne({
+    _id: submissionId,
+    userId: userId,
+  });
+
+  if (!submission) {
+    throw new ApiError(404, "Submission not found");
+  }
+
+  if (submission.status !== "need-changes") {
+    throw new ApiError(
+      403,
+      "Cannot change submission if not allowed by moderators",
+    );
+  }
+
+  if (data.title) {
+    submission.title = data.title;
+  }
+
+  if (data.description) {
+    submission.description = data.description;
+  }
+
+  const previewImageKey = submission.previewImageKey;
+
+  if (file) {
+    const detectedFile = await fileTypeFromBuffer(file.buffer);
+
+    if (!detectedFile) {
+      throw new ApiError(400, "Invalid file type");
+    }
+    const allowedTypes = ["jpeg", "jpg", "png", "webp"];
+
+    if (!allowedTypes.includes(detectedFile?.ext)) {
+      throw new ApiError(400, "Invalid file type");
+    }
+
+    const uploadedFile = await imageUpload(file, detectedFile.ext, "preview");
+
+    if (!uploadedFile) {
+      throw new ApiError(503, "Image upload failed. Try again later");
+    }
+
+    submission.previewImageURL = uploadedFile.url;
+    submission.previewImageKey = uploadedFile.fileId;
+  }
+
+  const updatedSubmission = await submission.save();
+
+  if (typeof previewImageKey === "string") {
+    await deleteImage(previewImageKey);
+  }
+
+  return updatedSubmission;
 };

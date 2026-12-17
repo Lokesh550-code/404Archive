@@ -7,3 +7,10 @@ export interface CreateSubmissionType {
   previewImageURL: string | undefined;
   userId: string;
 }
+
+export interface UpdateSubmissionType {
+  title?: string;
+  description?: string;
+  previewImageKey: string | undefined;
+  previewImageURL: string | undefined;
+}

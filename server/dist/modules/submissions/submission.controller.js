@@ -1,6 +1,6 @@
 import mongoose, { isValidObjectId } from "mongoose";
 import { asyncHandler } from "../../utils/asyncHandler.js";
-import { createSubmision, deleteSubmission, getMeSubmission, getSubmission, } from "./submission.service.js";
+import { createSubmision, deleteSubmission, getMeSubmission, getSubmission, updateSubmission, } from "./submission.service.js";
 import { ApiError } from "../../utils/ApiError.js";
 import { ApiResponse } from "../../utils/ApiResponse.js";
 export const getMeSubmissionController = asyncHandler(async (req, res) => {
@@ -57,4 +57,23 @@ export const deleteSubmissionController = asyncHandler(async (req, res) => {
     res
         .status(200)
         .json(new ApiResponse(200, "Submission deleted successfully"));
+});
+export const updateSubmissionController = asyncHandler(async (req, res) => {
+    const { id } = req.params ?? {};
+    const { sub } = req.user ?? {};
+    const file = req.file;
+    const data = res.locals.validatedData ?? {};
+    if (!id || typeof id !== "string" || !isValidObjectId(id)) {
+        throw new ApiError(400, "Invalid submission id");
+    }
+    if (!sub || typeof sub !== "string" || !isValidObjectId(sub)) {
+        throw new ApiError(400, "Invalid user id");
+    }
+    if (!data) {
+        throw new ApiError(400, "Invalid data fields");
+    }
+    const updatedSubmission = await updateSubmission(data, sub, id, file);
+    res
+        .status(200)
+        .json(new ApiResponse(200, "submission updatedSuccessfully", updatedSubmission));
 });

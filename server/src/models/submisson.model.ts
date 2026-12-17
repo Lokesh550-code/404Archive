@@ -31,6 +31,7 @@ const submissionSchema = new mongoose.Schema<Submission>(
     websiteURL: {
       type: String,
       required: true,
+      unique: true,
     },
     status: {
       type: String,

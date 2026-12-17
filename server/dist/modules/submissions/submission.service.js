@@ -61,3 +61,43 @@ export const deleteSubmission = async (submissionId, userId) => {
     }
     return deletedSubmission;
 };
+export const updateSubmission = async (data, userId, submissionId, file) => {
+    const submission = await submissionModel.findOne({
+        _id: submissionId,
+        userId: userId,
+    });
+    if (!submission) {
+        throw new ApiError(404, "Submission not found");
+    }
+    if (submission.status !== "need-changes") {
+        throw new ApiError(403, "Cannot change submission if not allowed by moderators");
+    }
+    if (data.title) {
+        submission.title = data.title;
+    }
+    if (data.description) {
+        submission.description = data.description;
+    }
+    const previewImageKey = submission.previewImageKey;
+    if (file) {
+        const detectedFile = await fileTypeFromBuffer(file.buffer);
+        if (!detectedFile) {
+            throw new ApiError(400, "Invalid file type");
+        }
+        const allowedTypes = ["jpeg", "jpg", "png", "webp"];
+        if (!allowedTypes.includes(detectedFile?.ext)) {
+            throw new ApiError(400, "Invalid file type");
+        }
+        const uploadedFile = await imageUpload(file, detectedFile.ext, "preview");
+        if (!uploadedFile) {
+            throw new ApiError(503, "Image upload failed. Try again later");
+        }
+        submission.previewImageURL = uploadedFile.url;
+        submission.previewImageKey = uploadedFile.fileId;
+    }
+    const updatedSubmission = await submission.save();
+    if (typeof previewImageKey === "string") {
+        await deleteImage(previewImageKey);
+    }
+    return updatedSubmission;
+};

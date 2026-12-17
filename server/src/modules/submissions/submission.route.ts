@@ -5,11 +5,15 @@ import {
   deleteSubmissionController,
   getMeSubmissionController,
   getSubmissionController,
+  updateSubmissionController,
 } from "./submission.controller.js";
 import { accountStatusCheck } from "../../middlewares/accountStatus.middleware.js";
 import { upload } from "../../services/multer.service.js";
 import { validate } from "../../middlewares/validate.middleware.js";
-import { createSubmisionValidationSchema } from "./submission.validator.js";
+import {
+  createSubmisionValidationSchema,
+  updatedSubmissionValidationSchema,
+} from "./submission.validator.js";
 
 const router = express.Router();
 
@@ -29,6 +33,15 @@ router.delete(
   authenticate,
   accountStatusCheck,
   deleteSubmissionController,
+);
+
+router.patch(
+  "/:id",
+  authenticate,
+  accountStatusCheck,
+  upload.single("previewImage"),
+  validate(updatedSubmissionValidationSchema, "body"),
+  updateSubmissionController,
 );
 
 export default router;
