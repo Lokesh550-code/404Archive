@@ -3,11 +3,11 @@ import { config } from "../config/env.js";
 const client = new ImageKit({
     privateKey: config.IMAGEKIT_PRIVATE_KEY,
 });
-export const imageUpload = async (file, detectedType) => {
+export const imageUpload = async (file, detectedType, folderName) => {
     const result = await client.files.upload({
         file: await toFile(file.buffer, file.originalname),
         fileName: `${crypto.randomUUID()}.${detectedType}`,
-        folder: `/404-archive`,
+        folder: `/404-archive/${folderName}`,
     });
     return {
         fileId: result.fileId,

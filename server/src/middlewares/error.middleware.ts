@@ -6,6 +6,7 @@ import type {
 } from "express";
 import { ApiError } from "../utils/ApiError.js";
 import logger from "../config/logger.js";
+import multer from "multer";
 
 export const errorHandler: ErrorRequestHandler = (
   err,
@@ -21,6 +22,11 @@ export const errorHandler: ErrorRequestHandler = (
     statusCode = err.statusCode;
     message = err.message;
     errors = err.errors;
+  }
+
+  if (err instanceof multer.MulterError) {
+    statusCode = 400;
+    message = `${err.field}: ${err.message}`;
   }
 
   if (err.code === 11000) {

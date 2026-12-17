@@ -36,7 +36,6 @@ const submissionSchema = new mongoose.Schema({
     },
     recommendedCategory: {
         type: [String],
-        required: true,
     },
 }, {
     timestamps: true,

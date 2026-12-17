@@ -8,7 +8,7 @@ export interface Submission {
   previewImageURL: string | undefined;
   websiteURL: string;
   status: "pending" | "need-changes" | "approved" | "rejected";
-  recommendedCategory: string[];
+  recommendedCategory: string[] | undefined;
   createdAt: Date;
   updatedAt: Date;
 }

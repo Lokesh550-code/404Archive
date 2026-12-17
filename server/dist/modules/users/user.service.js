@@ -50,7 +50,7 @@ export const updateMe = async (userId, file, username) => {
         if (!allowedTypes.includes(detectedFile?.ext)) {
             throw new ApiError(400, "Invalid file type");
         }
-        const uploadedFile = await imageUpload(file, detectedFile.ext);
+        const uploadedFile = await imageUpload(file, detectedFile.ext, "avatar");
         if (!uploadedFile) {
             throw new ApiError(503, "Image upload failed. Try again later");
         }
