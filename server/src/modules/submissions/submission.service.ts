@@ -3,8 +3,9 @@ import { fileTypeFromBuffer } from "file-type";
 import { submissionModel } from "../../models/submisson.model.js";
 import { ApiError } from "../../utils/ApiError.js";
 import { CreateSubmissionType } from "./submission.type.js";
-import { imageUpload } from "../../services/imagekit.service.js";
+import { deleteImage, imageUpload } from "../../services/imagekit.service.js";
 import { normalizeURL } from "../../services/URLNormalization.service.js";
+import { Submission } from "../../types/submisson.type.js";
 
 export const getMeSubmission = async (userId: string) => {
   const submissions = await submissionModel.find({
@@ -30,7 +31,6 @@ export const createSubmision = async (
   userId: string,
   file?: Express.Multer.File,
 ) => {
-
   data.websiteURL = normalizeURL(data.websiteURL);
 
   const obj: CreateSubmissionType = { ...data, userId: userId };
@@ -60,4 +60,30 @@ export const createSubmision = async (
   const submission = submissionModel.create(obj);
 
   return submission;
+};
+
+export const deleteSubmission = async (
+  submissionId: string | Types.ObjectId,
+  userId: string | Types.ObjectId,
+) => {
+  userId = new Types.ObjectId(userId);
+  submissionId = new Types.ObjectId(submissionId);
+
+  const deletedSubmission = await submissionModel.findOneAndDelete(
+    {
+      _id: submissionId,
+      userId: userId,
+    },
+    { returnDocument: "after" },
+  );
+
+  if (!deletedSubmission) {
+    throw new ApiError(404, "Submission not found");
+  }
+
+  if (deletedSubmission.previewImageKey) {
+    await deleteImage(deletedSubmission.previewImageKey);
+  }
+
+  return deletedSubmission;
 };

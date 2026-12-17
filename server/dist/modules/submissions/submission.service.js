@@ -2,7 +2,7 @@ import { Types } from "mongoose";
 import { fileTypeFromBuffer } from "file-type";
 import { submissionModel } from "../../models/submisson.model.js";
 import { ApiError } from "../../utils/ApiError.js";
-import { imageUpload } from "../../services/imagekit.service.js";
+import { deleteImage, imageUpload } from "../../services/imagekit.service.js";
 import { normalizeURL } from "../../services/URLNormalization.service.js";
 export const getMeSubmission = async (userId) => {
     const submissions = await submissionModel.find({
@@ -38,4 +38,19 @@ export const createSubmision = async (data, userId, file) => {
     }
     const submission = submissionModel.create(obj);
     return submission;
+};
+export const deleteSubmission = async (submissionId, userId) => {
+    userId = new Types.ObjectId(userId);
+    submissionId = new Types.ObjectId(submissionId);
+    const deletedSubmission = await submissionModel.findOneAndDelete({
+        _id: submissionId,
+        userId: userId,
+    }, { returnDocument: "after" });
+    if (!deletedSubmission) {
+        throw new ApiError(404, "Submission not found");
+    }
+    if (deletedSubmission.previewImageKey) {
+        await deleteImage(deletedSubmission.previewImageKey);
+    }
+    return deletedSubmission;
 };

@@ -2,6 +2,7 @@ import express from "express";
 import { authenticate } from "../../middlewares/auth.middleware.js";
 import {
   createSubmisionController,
+  deleteSubmissionController,
   getMeSubmissionController,
   getSubmissionController,
 } from "./submission.controller.js";
@@ -21,6 +22,13 @@ router.post(
   upload.single("previewImage"),
   validate(createSubmisionValidationSchema, "body"),
   createSubmisionController,
+);
+
+router.delete(
+  "/:id",
+  authenticate,
+  accountStatusCheck,
+  deleteSubmissionController,
 );
 
 export default router;
