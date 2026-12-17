@@ -20,6 +20,13 @@ export const getSubmission = async (submissionId) => {
 export const createSubmision = async (data, userId, file) => {
     data.websiteURL = normalizeURL(data.websiteURL);
     const obj = { ...data, userId: userId };
+    const [docs, total] = await submissionModel.findAndCount({
+        userId: userId,
+        status: "pending",
+    }, null, { sort: { createdAt: -1 }, limit: 5 });
+    if (total >= 5) {
+        throw new ApiError(403, "Cannot submit more than 5 submissions at a time");
+    }
     if (file) {
         const detectedFile = await fileTypeFromBuffer(file.buffer);
         if (!detectedFile) {
