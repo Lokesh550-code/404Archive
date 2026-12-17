@@ -8,10 +8,10 @@ const submissionSchema = new mongoose.Schema<Submission>(
       trim: true,
       required: true,
       unique: true,
-      minLength: [5, "Name cannot be less than 5 characters"],
-      maxLength: [128, "Name cannot exceed more than 128 characters"],
+      minLength: [5, "Title cannot be less than 5 characters"],
+      maxLength: [128, "Title cannot exceed more than 128 characters"],
     },
-    descrption: {
+    description: {
       type: String,
       trim: true,
       required: true,
@@ -37,7 +37,7 @@ const submissionSchema = new mongoose.Schema<Submission>(
       enum: ["pending", "need-changes", "approved", "rejected"],
       default: "pending",
     },
-    recommendedCategory: {
+    recommendedCategories: {
       type: [String],
     },
   },
