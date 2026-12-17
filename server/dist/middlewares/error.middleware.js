@@ -1,5 +1,6 @@
 import { ApiError } from "../utils/ApiError.js";
 import logger from "../config/logger.js";
+import multer from "multer";
 export const errorHandler = (err, req, res, next) => {
     let statusCode = 500;
     let message = "Internal server error";
@@ -8,6 +9,10 @@ export const errorHandler = (err, req, res, next) => {
         statusCode = err.statusCode;
         message = err.message;
         errors = err.errors;
+    }
+    if (err instanceof multer.MulterError) {
+        statusCode = 400;
+        message = `${err.field}: ${err.message}`;
     }
     if (err.code === 11000) {
         statusCode = 409;

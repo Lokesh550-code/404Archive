@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import { asyncHandler } from "../../utils/asyncHandler.js";
-import { getMeSubmission, getSubmission } from "./submission.service.js";
+import { createSubmision, getMeSubmission, getSubmission, } from "./submission.service.js";
 import { ApiError } from "../../utils/ApiError.js";
 import { ApiResponse } from "../../utils/ApiResponse.js";
 export const getMeSubmissionController = asyncHandler(async (req, res) => {
@@ -28,4 +28,19 @@ export const getSubmissionController = asyncHandler(async (req, res) => {
     res
         .status(200)
         .json(new ApiResponse(200, "Submission fetched successfully", submission));
+});
+export const createSubmisionController = asyncHandler(async (req, res) => {
+    const data = res.locals.validatedData ?? {};
+    if (!data) {
+        throw new ApiError(400, "Invalid data");
+    }
+    const file = req.file;
+    const { sub } = req.user ?? {};
+    if (!sub) {
+        throw new ApiError(400, "Invalid user Id");
+    }
+    const submission = await createSubmision(data, sub, file);
+    res
+        .status(200)
+        .json(new ApiResponse(200, "Submission created successfully", submission));
 });
