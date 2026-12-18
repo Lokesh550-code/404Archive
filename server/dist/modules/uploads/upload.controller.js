@@ -1,6 +1,6 @@
 import { asyncHandler } from "../../utils/asyncHandler.js";
 import { ApiError } from "../../utils/ApiError.js";
-import { uploadAvatar } from "./upload.service.js";
+import { deleteAvatar, uploadAvatar } from "./upload.service.js";
 import { ApiResponse } from "../../utils/ApiResponse.js";
 export const uploadAvatarController = asyncHandler(async (req, res) => {
     const avatarImage = req.file;
@@ -15,4 +15,17 @@ export const uploadAvatarController = asyncHandler(async (req, res) => {
     res
         .status(201)
         .json(new ApiResponse(201, "Image uploaded successfully", updatedUser));
+});
+export const deleteAvatarController = asyncHandler(async (req, res) => {
+    const { sub } = req.user ?? {};
+    if (!sub) {
+        throw new ApiError(400, "Invalid user id");
+    }
+    if (typeof sub !== "string") {
+        throw new ApiError(400, "Invalid user id");
+    }
+    const user = await deleteAvatar(sub);
+    res
+        .status(200)
+        .json(new ApiResponse(200, "Avatar deleted successfully", user));
 });
