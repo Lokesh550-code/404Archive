@@ -47,3 +47,29 @@ export const uploadAvatar = async (
     accountStatus: updatedUser.accountStatus,
   };
 };
+
+export const deleteAvatar = async (userId: string) => {
+  const user = await userModel.findById(userId);
+
+  if (!user) {
+    throw new ApiError(400, "Invalid user id");
+  }
+
+  if (!user.avatarKey) {
+    return user;
+  }
+  const avatarKey = user.avatarKey;
+
+  user.avatarKey = undefined;
+  user.avatarURL = undefined;
+
+  const updatedUser = await user.save();
+
+  if (!updatedUser) {
+    throw new ApiError(500, "Avatar deletion failed");
+  }
+
+  await deleteAvatar(avatarKey);
+
+  return updatedUser;
+};
