@@ -976,8 +976,8 @@ The following is the intended MVP API surface.
 -   GET `/api/v1/exhibits`
 -   GET `/api/v1/exhibits/random`
 -   GET `/api/v1/exhibits/:id`
--   POST `/api/v1/exhibits/:id/vote`
--   DELETE `/api/v1/exhibits/:id/vote`
+-   POST `/api/v1/exhibit/:id`
+-   DELETE `/api/v1/exhibits/:id`
 
 Gallery query parameters:
 
