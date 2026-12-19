@@ -10,6 +10,7 @@ import userRouter from "./modules/users/user.route.js";
 import categoryRouter from "./modules/categories/category.route.js";
 import uploadRouter from "./modules/uploads/upload.route.js";
 import submissionRouter from "./modules/submissions/submission.route.js";
+import exhibitRouter from "./modules/exhibits/exhibit.route.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
 import { notFound } from "./middlewares/notFound.middleware.js";
 const app = express();
@@ -33,6 +34,7 @@ app.use("/api/v1/users", userRouter);
 app.use("/api/v1/categories", categoryRouter);
 app.use("/api/v1/uploads", uploadRouter);
 app.use("/api/v1/submissions", submissionRouter);
+app.use("/api/v1/exhibits", exhibitRouter);
 // Error handling middleware
 app.use(notFound);
 app.use(errorHandler);

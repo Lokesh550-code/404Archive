@@ -8,7 +8,7 @@ export interface Submission {
   previewImageURL: string | undefined;
   websiteURL: string;
   status: "pending" | "need-changes" | "approved" | "rejected";
-  recommendedCategories: string[] | undefined;
+  recommendedCategories: mongoose.Types.ObjectId[] | undefined;
   createdAt: Date;
   updatedAt: Date;
 }

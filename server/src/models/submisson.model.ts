@@ -38,7 +38,13 @@ const submissionSchema = new mongoose.Schema<Submission>(
       default: "pending",
     },
     recommendedCategories: {
-      type: [String],
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Category",
+      validate: {
+        validator: (categories: mongoose.Types.ObjectId[]) =>
+          categories.length <= 3,
+        message: "An exhibit can only have at most 3 categories",
+      },
     },
   },
   {

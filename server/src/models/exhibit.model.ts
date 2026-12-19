@@ -81,4 +81,6 @@ export const exhibitSchema = new mongoose.Schema<Exhibit>(
   { timestamps: true },
 );
 
+exhibitSchema.index({ submissionSource: 1 }, { unique: true });
+
 export const exhibitModel = mongoose.model<Exhibit>("Exhibit", exhibitSchema);

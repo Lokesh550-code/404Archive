@@ -31,7 +31,6 @@ export const uploadAvatar = async (file, userId) => {
         accountStatus: updatedUser.accountStatus,
     };
 };
-
 export const deleteAvatar = async (userId) => {
     const user = await userModel.findById(userId);
     if (!user) {

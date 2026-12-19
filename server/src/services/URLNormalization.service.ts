@@ -12,7 +12,7 @@ export const normalizeURL = (input: string): string => {
   const url = new URL(input);
 
   url.protocol = url.protocol.toLowerCase();
-  url.hostname = url.protocol.toLowerCase();
+  url.hostname = url.hostname.toLowerCase();
 
   if (
     (url.protocol === "https:" && url.port === "443") ||
@@ -34,4 +34,10 @@ export const normalizeURL = (input: string): string => {
   return String(url);
 };
 
+export const getDomain = (input: string) => {
+  const url = new URL(input);
+  url.hostname = url.hostname.toLowerCase();
+
+  return url.hostname;
+};
 // TODO: Write documentation for URL normalizer

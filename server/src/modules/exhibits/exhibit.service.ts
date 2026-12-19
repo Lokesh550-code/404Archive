@@ -1,0 +1,57 @@
+import { Types } from "mongoose";
+import { submissionModel } from "../../models/submisson.model.js";
+import { CreateExhibit } from "./exhibit.type.js";
+import { ApiError } from "../../utils/ApiError.js";
+import { getDomain } from "../../services/URLNormalization.service.js";
+import { exhibitModel } from "../../models/exhibit.model.js";
+
+export const createExhibit = async (
+  moderatorId: string | Types.ObjectId,
+  submissionId: string | Types.ObjectId,
+  name: string,
+  categories?: Types.ObjectId[],
+) => {
+  // data is temporary, later it will be replaced by background worker and categories provided by the moderator or admin
+  moderatorId = new Types.ObjectId(moderatorId);
+  submissionId = new Types.ObjectId(submissionId);
+
+  const submission = await submissionModel.findById(submissionId);
+
+  if (!submission) {
+    throw new ApiError(400, "Invalid submission id");
+  }
+
+  if (submission.status !== "approved") {
+    throw new ApiError(
+      403,
+      "Cannot create exhibit if the submission is not approved",
+    );
+  }
+
+  const obj: CreateExhibit = {
+    moderatorId,
+    submissionSource: submissionId,
+    title: submission.title,
+    description: submission.description,
+    websiteURL: submission.websiteURL,
+    websiteName: name,
+    domain: getDomain(submission.websiteURL),
+  };
+
+  if (submission.previewImageKey && submission.previewImageURL) {
+    obj.previewImageKey = submission.previewImageKey;
+    obj.previewImageURL = submission.previewImageURL;
+  }
+
+  if (categories) {
+    obj.categories = categories;
+  } else if (submission.recommendedCategories) {
+    obj.categories = submission.recommendedCategories;
+  }
+
+  const exhibit = await exhibitModel.create({ ...obj });
+
+  return exhibit;
+};
+
+// TODO: Write a background worker, to monitor availibility
