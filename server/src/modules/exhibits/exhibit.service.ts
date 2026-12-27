@@ -55,3 +55,35 @@ export const createExhibit = async (
 };
 
 // TODO: Write a background worker, to monitor availibility
+
+export const deleteExhibit = async (exhibitId: string | Types.ObjectId) => {
+  exhibitId = new Types.ObjectId(exhibitId);
+
+  const deletedExhibit = await exhibitModel.findByIdAndDelete(exhibitId);
+
+  if (!deletedExhibit) {
+    throw new ApiError(404, "Exhibit not found");
+  }
+
+  return deletedExhibit;
+};
+
+export const updateExhibitStatus = async (
+  exhibitId: string | Types.ObjectId,
+  status: "published" | "hidden",
+) => {
+  exhibitId = new Types.ObjectId(exhibitId);
+  const updatedExhibit = await exhibitModel.findByIdAndUpdate(
+    exhibitId,
+    {
+      $set: { status: status },
+    },
+    { new: true, runValidators: true },
+  );
+
+  if (!updatedExhibit) {
+    throw new ApiError(404, "Exhibit not found");
+  }
+
+  return updatedExhibit;
+};

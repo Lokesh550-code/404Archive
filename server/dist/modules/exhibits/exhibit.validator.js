@@ -8,3 +8,6 @@ export const createExhibitValidationSchema = z.strictObject({
     categories: z.array(objectIdSchema).optional(),
     name: z.string().trim(),
 });
+export const updateExhibitStatusValidationSchema = z.strictObject({
+    status: z.enum(["hidden", "published"]),
+});
