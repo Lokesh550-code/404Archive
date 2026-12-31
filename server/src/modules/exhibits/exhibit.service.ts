@@ -2,8 +2,12 @@ import { Types } from "mongoose";
 import { submissionModel } from "../../models/submisson.model.js";
 import { CreateExhibit, UpdateExhibit } from "./exhibit.type.js";
 import { ApiError } from "../../utils/ApiError.js";
-import { getDomain } from "../../services/URLNormalization.service.js";
+import {
+  getDomain,
+  normalizeURL,
+} from "../../services/URLNormalization.service.js";
 import { exhibitModel } from "../../models/exhibit.model.js";
+import { categoryModel } from "../../models/category.model.js";
 
 export const createExhibit = async (
   moderatorId: string | Types.ObjectId,
@@ -93,7 +97,24 @@ export const updateExhibit = async (
   exhibitId: string | Types.ObjectId,
 ) => {
   exhibitId = new Types.ObjectId(exhibitId);
-  console.log(data);
+
+  if (data.websiteURL) {
+    data.domain = getDomain(data.websiteURL);
+    data.websiteURL = normalizeURL(data.websiteURL);
+  }
+
+  if (data.categories) {
+    const categories = await categoryModel.find({
+      _id: {
+        $in: [...data.categories],
+      },
+      isActive: true,
+    });
+
+    if (categories.length !== data.categories.length) {
+      throw new ApiError(400, "Invalid category ids");
+    }
+  }
 
   const updatedExhibit = await exhibitModel.findByIdAndUpdate(
     exhibitId,
