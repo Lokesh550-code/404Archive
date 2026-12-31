@@ -6,9 +6,11 @@ import { validate } from "../../middlewares/validate.middleware.js";
 import {
   createExhibitValidationSchema,
   updateExhibitStatusValidationSchema,
+  updateExhibitValidationSchema,
 } from "./exhibit.validator.js";
 import {
   createExhibitController,
+  updateExhibitController,
   updateExhibitStatusController,
 } from "./exhibit.controller.js";
 
@@ -30,6 +32,15 @@ router.patch(
   authorize(["admin", "moderator"]),
   validate(updateExhibitStatusValidationSchema, "body"),
   updateExhibitStatusController,
+);
+
+router.patch(
+  "/:id",
+  authenticate,
+  accountStatusCheck,
+  authorize(["admin", "moderator"]),
+  validate(updateExhibitValidationSchema, "body"),
+  updateExhibitController,
 );
 
 export default router;

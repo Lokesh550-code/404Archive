@@ -55,3 +55,14 @@ export const updateExhibitStatus = async (exhibitId, status) => {
     }
     return updatedExhibit;
 };
+export const updateExhibit = async (data, exhibitId) => {
+    exhibitId = new Types.ObjectId(exhibitId);
+    console.log(data);
+    const updatedExhibit = await exhibitModel.findByIdAndUpdate(exhibitId, {
+        $set: data,
+    }, { returnDocument: "after", runValidators: true });
+    if (!updatedExhibit) {
+        throw new ApiError(404, "Exhibit not found");
+    }
+    return updatedExhibit;
+};

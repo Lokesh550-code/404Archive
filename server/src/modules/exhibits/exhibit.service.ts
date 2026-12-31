@@ -1,6 +1,6 @@
 import { Types } from "mongoose";
 import { submissionModel } from "../../models/submisson.model.js";
-import { CreateExhibit } from "./exhibit.type.js";
+import { CreateExhibit, UpdateExhibit } from "./exhibit.type.js";
 import { ApiError } from "../../utils/ApiError.js";
 import { getDomain } from "../../services/URLNormalization.service.js";
 import { exhibitModel } from "../../models/exhibit.model.js";
@@ -79,6 +79,28 @@ export const updateExhibitStatus = async (
       $set: { status: status },
     },
     { new: true, runValidators: true },
+  );
+
+  if (!updatedExhibit) {
+    throw new ApiError(404, "Exhibit not found");
+  }
+
+  return updatedExhibit;
+};
+
+export const updateExhibit = async (
+  data: UpdateExhibit,
+  exhibitId: string | Types.ObjectId,
+) => {
+  exhibitId = new Types.ObjectId(exhibitId);
+  console.log(data);
+
+  const updatedExhibit = await exhibitModel.findByIdAndUpdate(
+    exhibitId,
+    {
+      $set: data,
+    },
+    { returnDocument: "after", runValidators: true },
   );
 
   if (!updatedExhibit) {

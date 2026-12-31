@@ -13,3 +13,13 @@ export interface CreateExhibit {
   availabilityStatus?: "online" | "offline" | "unknown";
   categories?: Types.ObjectId[];
 }
+
+export interface UpdateExhibit {
+  title?: string;
+  description?: string;
+  websiteURL?: string;
+  websiteName?: string;
+  domain?: string;
+  availabilityStatus?: "online" | "offline" | "unknown";
+  categories?: Types.ObjectId[];
+}

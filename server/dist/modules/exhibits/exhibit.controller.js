@@ -1,6 +1,6 @@
 import { asyncHandler } from "../../utils/asyncHandler.js";
 import { ApiError } from "../../utils/ApiError.js";
-import { createExhibit, updateExhibitStatus } from "./exhibit.service.js";
+import { createExhibit, updateExhibit, updateExhibitStatus, } from "./exhibit.service.js";
 import { ApiResponse } from "../../utils/ApiResponse.js";
 export const createExhibitController = asyncHandler(async (req, res) => {
     const { sub } = req.user ?? {};
@@ -30,4 +30,18 @@ export const updateExhibitStatusController = asyncHandler(async (req, res) => {
     res
         .status(200)
         .json(new ApiResponse(200, "Exhibit status updated successfully", updatedExhibit));
+});
+export const updateExhibitController = asyncHandler(async (req, res) => {
+    const { id } = req.params ?? {};
+    const data = res.locals.validatedData ?? {};
+    if (!id || typeof id !== "string") {
+        throw new ApiError(400, "Invalid exhibit id");
+    }
+    if (!data) {
+        throw new ApiError(400, "Invalid data");
+    }
+    const updatedExhibit = await updateExhibit(data, id);
+    res
+        .status(200)
+        .json(new ApiResponse(200, "Exhibit updated successfully", updatedExhibit));
 });
